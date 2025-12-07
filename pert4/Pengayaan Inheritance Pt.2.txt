@@ -1,11 +1,12 @@
 [PERTANYAAN PENGAYAAN]
 
 1. Mengapa constructor di class Member wajib memanggil constructor Customer menggunakan super(...)?
-
+Constructor di class Member wajib memanggil constructor Customer menggunakan super(...) karena setiap objek Member juga adalah objek Customer yang harus diinisialisasi terlebih dahulu. Java mengharuskan parent class ter-inisialisasi sebelum child class. Jika tidak memanggil super(...) secara eksplisit, compiler akan otomatis memanggil super() tanpa parameter, yang akan menyebabkan error jika parent class tidak memiliki constructor default. Dengan memanggil super(...), kita menginisialisasi atribut yang ada di parent class (nama, id, totalBelanja) sebelum menginisialisasi atribut tambahan di child class (poin, level).
 2. Apa tujuan memanggil super.tampilkanInfo() saat melakukan overriding method di subclass?
-
+Tujuan memanggil super.tampilkanInfo() adalah untuk menggunakan kembali (reuse) kode yang sudah ada di parent class tanpa perlu menulis ulang. Dengan memanggil method parent terlebih dahulu, kita dapat menampilkan informasi dasar Customer, lalu menambahkan informasi spesifik Member. Ini menghindari duplikasi kode, memudahkan maintenance, dan memastikan konsistensi tampilan informasi dasar di semua subclass.
 3. Berikan contoh kondisi di mana pemanggilan super.method() sangat penting dalam pewarisan.
-
+Contoh kondisi penting penggunaan super.method(): Misalkan class BankAccount memiliki method withdraw(amount) yang sudah melakukan validasi saldo dan pencatatan transaksi. Class SavingsAccount yang mewarisi BankAccount perlu menambahkan pengecekan minimal saldo. Daripada menulis ulang semua logika validasi dan pencatatan, SavingsAccount cukup memanggil super.withdraw(amount) setelah melakukan pengecekan minimal saldo. Ini sangat penting karena jika logika di parent berubah (misal ditambah sistem keamanan), semua child class otomatis mendapat update tanpa perlu modifikasi.
 4. Bagaimana keyword super membantu membedakan atribut yang memiliki nama sama antara parent dan child?
-
+Keyword super membantu mengakses atribut atau method dari parent class ketika child class memiliki atribut atau method dengan nama yang sama (name shadowing). Misalnya jika parent dan child sama-sama punya atribut nama, maka this.nama merujuk ke atribut child, sedangkan super.nama merujuk ke atribut parent. Ini menghindari ambiguitas dan memungkinkan kita mengakses member parent yang ter-shadow oleh member child dengan nama sama.
 5. Mengapa pendekatan inheritance lebih efisien dibanding menyalin ulang seluruh atribut dan method ke dalam class Member?
+Pendekatan inheritance lebih efisien karena menerapkan prinsip DRY (Don't Repeat Yourself). Dengan inheritance, kode atribut dan method dasar hanya ditulis sekali di parent class dan otomatis tersedia di semua child class. Jika ada perubahan pada logic dasar (misalnya format tampilan customer), kita hanya perlu mengubah satu tempat di parent class, bukan di setiap class terpisah. Ini menghemat waktu development, mengurangi bug, memudahkan maintenance, dan membuat struktur kode lebih terorganisir dengan hierarki yang jelas mencerminkan hubungan "is-a" di dunia nyata.

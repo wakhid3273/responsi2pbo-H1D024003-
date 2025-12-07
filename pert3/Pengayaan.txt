@@ -8,3 +8,41 @@ Setelah menyelesaikan kode, jawab pertanyaan berikut:
 5. Mengapa kita perlu menggunakan Inheritance? Apa keuntungan utamanya dibandingkan membuat dua class yang terpisah sama sekali (misal class Karyawan dan class Manajer dibuat terpisah tanpa hubungan)?
 
 Jawaban:
+1. Keyword extends digunakan untuk membuat hubungan pewarisan (inheritance) antara dua class, di mana:
+
+Subclass (child class) mewarisi semua atribut dan method dari Superclass (parent class)
+Subclass dapat mengakses member non-private dari parent class
+Subclass dapat menambahkan atribut dan method baru
+Subclass dapat meng-override method yang ada di parent class
+
+2. Method Overloading adalah membuat beberapa method dengan nama yang sama dalam satu class, tetapi parameternya berbeda. Ini terjadi saat kompilasi dan bertujuan memberikan fleksibilitas pemanggilan method dengan input berbeda. Contohnya tiga constructor BarangMusik dengan jumlah parameter yang berbeda-beda.
+Method Overriding adalah subclass membuat ulang method yang sudah ada di parent class dengan nama dan parameter yang sama persis. Ini terjadi saat program berjalan dan bertujuan mengubah perilaku method sesuai kebutuhan subclass. Contohnya method tampilInfo() di class Manajer yang mengubah implementasi dari class Karyawan untuk menampilkan informasi tambahan.
+
+3. Memanggil constructor parent class untuk menginisialisasi atribut yang ada di parent
+Menghindari duplikasi kode - tidak perlu menulis ulang inisialisasi yang sudah ada di parent
+Memastikan parent ter-inisialisasi dulu sebelum child
+
+4. Yang terjadi:
+
+Class Manajer tidak bisa mengakses langsung variabel private dari parent class
+Akan terjadi compile error jika mencoba akses langsung (misal: this.nama atau this.gajiPokok)
+
+Solusi:
+
+Gunakan protected pada parent class agar bisa diakses subclass
+Buat getter/setter di parent class untuk akses tidak langsung
+
+5. Keuntungan Inheritance:
+
+Code Reusability - Tidak perlu menulis ulang kode yang sama
+Hierarki Terstruktur - Mencerminkan hubungan "is-a" di dunia nyata (Manajer IS-A Karyawan)
+Kemudahan Maintenance - Perubahan di parent otomatis berlaku ke semua child
+Polymorphism - Objek child bisa diperlakukan sebagai objek parent
+Extensibility - Mudah menambah fitur baru tanpa mengubah kode lama
+Mengurangi Redundansi - Atribut dan method umum cukup ditulis sekali di parent
+
+Tanpa inheritance, kita harus:
+
+Duplikasi atribut nama dan gajiPokok di setiap class
+Duplikasi method tampilInfo() di setiap class
+Maintenance lebih sulit (ubah satu, harus ubah semua)

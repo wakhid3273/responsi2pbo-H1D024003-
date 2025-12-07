@@ -2,7 +2,33 @@ Pertanyaan Refleksi
 Setelah menyelesaikan kode, jawab pertanyaan berikut:
 
 1. Apa perbedaan antara interface dengan class biasa?
+Interface adalah kontrak atau blueprint yang hanya mendefinisikan method tanpa implementasi, sedangkan class biasa adalah blueprint lengkap yang memiliki implementasi method dan dapat diinstansiasi menjadi objek. Interface tidak dapat memiliki atribut instance (hanya konstanta static final), tidak memiliki constructor, dan semua method-nya secara default abstract dan public. Class biasa dapat memiliki atribut instance, constructor, dan method dengan berbagai access modifier. Sebuah class hanya dapat meng-extend satu class lain (single inheritance), tetapi dapat meng-implement multiple interface. Interface digunakan untuk mendefinisikan kemampuan atau behavior yang harus dimiliki class, sedangkan class mendefinisikan struktur dan perilaku lengkap dari objek.
 2. Mengapa interface tidak memiliki implementasi method di dalamnya?
+Interface tidak memiliki implementasi method karena tujuannya adalah mendefinisikan "apa yang harus bisa dilakukan" (kontrak), bukan "bagaimana cara melakukannya" (implementasi). Interface berfungsi sebagai standar atau spesifikasi yang harus dipenuhi oleh class yang mengimplementasikannya. Setiap class yang implement interface dapat memiliki cara implementasi yang berbeda sesuai kebutuhannya. Hal ini mendukung prinsip abstraksi dan polymorphism, di mana berbagai class dapat memiliki behavior yang sama tetapi dengan implementasi yang berbeda. Dengan tidak memiliki implementasi, interface memaksa programmer untuk berpikir dan mendefinisikan detail implementasi spesifik untuk setiap class.
 3. Apa tujuan penggunaan keyword "implements" pada sebuah class?
+
+Keyword "implements" digunakan untuk mendeklarasikan bahwa sebuah class akan menyediakan implementasi konkret dari semua method yang didefinisikan dalam interface tertentu. Dengan menggunakan implements, class berkomitmen untuk memenuhi kontrak yang ditetapkan interface, yaitu menyediakan implementasi untuk semua abstract method dalam interface tersebut. Tujuannya adalah menciptakan hubungan "can-do" atau "has-capability", di mana class yang mengimplementasi interface menjanjikan bahwa objeknya akan memiliki kemampuan tertentu. Ini memungkinkan polymorphism, di mana objek dari berbagai class dapat diperlakukan secara seragam melalui interface yang sama, serta memudahkan testing dan maintenance kode.
 4. Apakah sebuah class dapat mengimplementasikan lebih dari satu interface? Jelaskan dan berikan contoh sederhana.
+Ya, sebuah class dapat mengimplementasikan lebih dari satu interface sekaligus (multiple implementation). Ini adalah salah satu keunggulan interface dibanding inheritance biasa yang hanya mendukung single inheritance. Multiple implementation memungkinkan class memiliki berbagai kemampuan atau peran yang berbeda.
+Contoh:
+interface Printable {
+    void print();
+}
+
+interface Saveable {
+    void save();
+}
+
+class Document implements Printable, Saveable {
+    @Override
+    public void print() {
+        System.out.println("Mencetak dokumen...");
+    }
+    
+    @Override
+    public void save() {
+        System.out.println("Menyimpan dokumen...");
+    }
+}
 5. Jika sebuah class mengimplementasikan interface, apa yang terjadi jika class tersebut tidak mengimplementasikan semua method dari interface tersebut?
+Jika sebuah class mengimplementasikan interface tetapi tidak mengimplementasikan semua method yang ada di interface tersebut, maka akan terjadi compile-time error dan program tidak akan bisa dikompilasi. Compiler Java akan menampilkan pesan error yang menyatakan bahwa class tersebut harus mengimplementasikan semua abstract method dari interface atau class tersebut harus dideklarasikan sebagai abstract class. Satu-satunya cara untuk menghindari error adalah dengan mengimplementasikan semua method yang ada di interface, atau mengubah class menjadi abstract class. Ini adalah mekanisme Java untuk memastikan bahwa setiap class yang mengklaim mengimplementasi suatu interface benar-benar memenuhi kontrak yang dijanjikan oleh interface tersebut.

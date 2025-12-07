@@ -6,4 +6,24 @@ Mengapa penting menggunakan konstanta (final variables) dalam suatu kelas? Apa k
 Apa yang terjadi jika kita mencoba mengubah nilai suatu konstanta setelah objek dibuat? Berikan contoh.
 Bagaimana cara mendefinisikan konstanta dalam bahasa Java?
 
-Jawaban
+Jawaban:
+Pertanyaan 1:
+Fungsi (Function) adalah method yang mengembalikan nilai (memiliki return value). Fungsi menggunakan tipe data tertentu seperti int, double, String dan harus menggunakan keyword return untuk mengembalikan nilai.
+Prosedur (Procedure) adalah method yang tidak mengembalikan nilai. Prosedur menggunakan keyword void dan biasanya digunakan untuk menampilkan output atau melakukan aksi tanpa mengembalikan hasil.
+
+Pertanyaan 2:
+Keamanan Data: Nilai tidak dapat diubah secara tidak sengaja
+Konsistensi: Memastikan nilai tetap sama di seluruh program
+Kemudahan Maintenance: Jika perlu diubah, cukup di satu tempat
+Dokumentasi: Memberi tahu programmer lain bahwa nilai ini adalah standar tetap
+Optimasi: Compiler dapat mengoptimalkan kode lebih baik
+
+Pertanyaan 3:
+Jika mencoba mengubah nilai konstanta, compiler akan menolak dan memberikan compile-time error dengan pesan: "cannot assign a value to final variable namaVariabel".
+
+Contoh,
+final double faktorAktivitas = 1.2;
+faktorAktivitas = 1.5; // error, Tidak bisa compile
+
+Pertanyaan 4:
+Konstanta di Java didefinisikan menggunakan keyword final. Biasanya dikombinasikan dengan static untuk konstanta kelas, dan menggunakan konvensi penamaan UPPER_CASE.

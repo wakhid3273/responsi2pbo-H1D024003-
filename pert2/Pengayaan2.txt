@@ -7,4 +7,44 @@ Apa perbedaan antara mengakses variabel secara langsung (misalnya: objek.variabe
 Jelaskan konsep encapsulation dan bagaimana method dapat membantu melindungi data dalam sebuah class!
 Mengapa constructor tidak memiliki return type, bahkan tidak menggunakan kata kunci void?
 
-Jawaban
+Jawaban:
+Pertanyaan 1:
+Constructor overloading adalah teknik membuat lebih dari satu constructor dalam satu class dengan nama yang sama (nama class) tetapi memiliki parameter yang berbeda (jumlah atau tipe parameter berbeda). Hal ini memungkinkan objek dibuat dengan cara yang berbeda-beda sesuai kebutuhan.
+
+Pertanyaan 2:
+Java membedakan constructor melalui method signature, yaitu kombinasi dari:
+Jumlah parameter 
+Tipe data parameter 
+Urutan tipe parameter 
+
+Pertanyaan ke 3:
+Akses Langsung:
+objek.variabel = nilai
+Tidak ada validasi data
+Tidak ada kontrol
+Melanggar encapsulation
+Tidak fleksibel
+
+Method Setter
+objek.setVariabel(nilai)
+Bisa menambahkan validasi
+Ada kontrol penuh
+Menerapkan encapsulation
+Fleksibel untuk perubahan
+
+Pertanyaan ke 4:
+
+Encapsulation (enkapsulasi) adalah prinsip OOP untuk menyembunyikan data internal class dan hanya memberikan akses melalui method public. Tujuannya untuk:
+
+Melindungi data dari akses tidak sah
+Validasi input sebelum mengubah data
+Kontrol akses (read-only, write-only, atau read-write)
+Fleksibilitas untuk mengubah implementasi internal tanpa mempengaruhi code luar
+
+Pertanyaan ke 5:
+Constructor tidak memiliki return type karena:
+
+Fungsi khusus: Constructor secara implisit selalu mengembalikan instance object dari class tersebut
+Dipanggil otomatis: Saat menggunakan keyword new, Java otomatis tahu constructor akan mengembalikan objek
+Membedakan dengan method: Tanpa return type, compiler bisa membedakan constructor dari method biasa
+Aturan Java: Jika ada return type (termasuk void), maka itu bukan constructor melainkan method biasa yang kebetulan namanya sama dengan class
